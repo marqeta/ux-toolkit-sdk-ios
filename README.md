@@ -21,14 +21,14 @@ directly to this repository are overwritten by the next release.
 
 1. Choose **File > Add Package Dependencies**.
 2. Enter `https://github.com/marqeta/ux-toolkit-sdk-ios`.
-3. Set **Dependency Rule** to **Up to Next Minor Version** from `0.2.0`.
+3. Set **Dependency Rule** to **Up to Next Minor Version** from `3.0.0-rc.1`.
 4. Add the `MarqetaUXToolkitSDKiOS` product to your app target.
 
 ### Package.swift
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/marqeta/ux-toolkit-sdk-ios", .upToNextMinor(from: "0.2.0")),
+    .package(url: "https://github.com/marqeta/ux-toolkit-sdk-ios", .upToNextMinor(from: "3.0.0-rc.1")),
 ],
 targets: [
     .target(name: "YourApp", dependencies: [
@@ -40,9 +40,9 @@ targets: [
 The product is `MarqetaUXToolkitSDKiOS`, and the module you import is
 `MarqetaUXT`.
 
-Until version 1.0.0, a minor release may contain breaking changes. Pin to the
-current minor version with `.upToNextMinor(from:)`, as above, rather than
-`from:`, which would accept any later 0.x release.
+While the SDK is a release candidate, a minor release may contain breaking
+changes. Pin to the current minor version with `.upToNextMinor(from:)`, as
+above, rather than `from:`, which would accept any later minor release.
 
 ### The framework must be embedded
 
@@ -93,11 +93,33 @@ network requests and renders placeholder values:
 let session = try await MarqetaUXT.bootstrap(auth: .demo)
 ```
 
+For `.oauth` and `.customTokenResolver`, use `"sandbox"` or `"production"` when specifying an environment.
+
 With `.oauth`, the SDK mints a new access token about 60 seconds before the
 current one expires, and again when the app returns to the foreground if the
 token expired in the background. If it cannot mint one, the next request after
 expiry reports `SESSION_EXPIRED` through the view's `onError` callback; call
 `bootstrap` again to recover.
+
+If your sign-in has several steps or needs the user, and your backend calls the
+Marqeta token endpoint, use `.customTokenResolver` instead. The SDK calls your
+function at startup (`reason == .bootstrap`) and for each renewal
+(`reason == .refresh`, which can run while the user is not looking at the app).
+Send `context.getDpopProof()` to your backend as the `DPoP` header for Marqeta.
+Each call has `MQNetworkConfig.timeoutMs` (10 s by default), and a call that
+times out or throws is retried up to `maxRetries` (2) more times, so a slow or
+cancelled user step would prompt again: raise the timeout and set `maxRetries`
+to 0 for an interactive step. Both apply to every SDK request. If the last try
+fails, `bootstrap` throws your own error unchanged.
+
+```swift
+let session = try await MarqetaUXT.bootstrap(
+    auth: .customTokenResolver(environment: "production", resolver: { context in
+        let minted = try await myBackend.mintUxtToken(dpopProof: try await context.getDpopProof())
+        return MQCustomTokenResolverResult(accessToken: minted.accessToken, expiresIn: minted.expiresIn)
+    })
+)
+```
 
 Call `session.destroy()` when the user signs out.
 
