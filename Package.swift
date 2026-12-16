@@ -10,8 +10,8 @@ let package = Package(
     targets: [
         .binaryTarget(
             name: "MarqetaUXT",
-            url: "https://github.com/marqeta/ux-toolkit-sdk-ios/releases/download/3.0.0-rc.1/MarqetaUXT.xcframework.zip",
-            checksum: "9fc8d72ff4ae4a58944671dc0b3fe15a28bf7d754271334d338c2f195b903832"
+            url: "https://github.com/marqeta/ux-toolkit-sdk-ios/releases/download/3.0.0-rc.2/MarqetaUXT.xcframework.zip",
+            checksum: "648438cd9b969b890d37168e9e6487ce628fbac108385e33c3abd9955e366a23"
         ),
     ]
 )
