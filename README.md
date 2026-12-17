@@ -21,14 +21,14 @@ directly to this repository are overwritten by the next release.
 
 1. Choose **File > Add Package Dependencies**.
 2. Enter `https://github.com/marqeta/ux-toolkit-sdk-ios`.
-3. Set **Dependency Rule** to **Up to Next Minor Version** from `3.0.0-rc.2`.
+3. Set **Dependency Rule** to **Up to Next Minor Version** from `3.0.0-rc.3`.
 4. Add the `MarqetaUXToolkitSDKiOS` product to your app target.
 
 ### Package.swift
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/marqeta/ux-toolkit-sdk-ios", .upToNextMinor(from: "3.0.0-rc.2")),
+    .package(url: "https://github.com/marqeta/ux-toolkit-sdk-ios", .upToNextMinor(from: "3.0.0-rc.3")),
 ],
 targets: [
     .target(name: "YourApp", dependencies: [
