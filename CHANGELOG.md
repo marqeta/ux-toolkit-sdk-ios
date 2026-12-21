@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.0.0-rc.4
+
+See the [3.0.0-rc.4 release](https://github.com/marqeta/ux-toolkit-sdk-ios/releases/tag/3.0.0-rc.4).
+
 ## 3.0.0-rc.3
 
 See the [3.0.0-rc.3 release](https://github.com/marqeta/ux-toolkit-sdk-ios/releases/tag/3.0.0-rc.3).
